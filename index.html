@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>周鸿宇 - 个人简历 · 交互增强版</title>
+    <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f5f5ee; --bg-secondary: #ffffff; --bg-tertiary: #f0eee8;
+            --text: #2c2c2c; --text-secondary: #5a5a5a; --text-tertiary: #8a8a8a;
+            --border: #e2dccc; --border-light: #eae6d9;
+            --primary: #1f2d3d; --primary-light: #3b4c5f; --primary-dark: #0f1a26;
+            --primary-bg: #eae7df; --primary-bg-hover: #ddd8cc;
+            --accent: #b8a67c; --accent-light: #c9b896; --accent-bg: #f5f2e8;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.02);
+            --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.03);
+            --shadow-xl: 0 8px 20px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+            --shadow-hover: 0 16px 40px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.06);
+            --radius-sm: 6px; --radius: 10px; --radius-lg: 14px; --radius-xl: 18px;
+            --transition: 180ms cubic-bezier(0.4,0,0.2,1);
+            --transition-bounce: 280ms cubic-bezier(0.34,1.56,0.64,1);
+            --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Hiragino Sans GB','Helvetica Neue',sans-serif;
+            --nav-height: 60px;
+            --hover-overlay: rgba(0,0,0,0.035);
+            --hover-overlay-strong: rgba(0,0,0,0.06);
+        }
+        [data-theme="dark"] {
+            --bg: #1e1e18; --bg-secondary: #2a2a24; --bg-tertiary: #32322c;
+            --text: #e8e6e0; --text-secondary: #c0bdb5; --text-tertiary: #a09d94;
+            --border: #3e3c34; --border-light: #35332c;
+            --primary: #d2cdb8; --primary-light: #e5e0cc; --primary-dark: #b0aa92;
+            --primary-bg: #3a382e; --primary-bg-hover: #484538;
+            --accent: #c9b896; --accent-light: #d8c9a8; --accent-bg: #2e2c24;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.2); --shadow: 0 1px 3px rgba(0,0,0,0.3),0 1px 2px rgba(0,0,0,0.2);
+            --shadow-md: 0 2px 6px rgba(0,0,0,0.4),0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 4px 12px rgba(0,0,0,0.5),0 2px 6px rgba(0,0,0,0.4);
+            --shadow-xl: 0 8px 20px rgba(0,0,0,0.6),0 4px 10px rgba(0,0,0,0.5);
+            --shadow-hover: 0 16px 40px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4);
+            --hover-overlay: rgba(255,255,255,0.045);
+            --hover-overlay-strong: rgba(255,255,255,0.075);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+        html { scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-height) + 20px); }
+        body { font-family:var(--font-sans); background:var(--bg); color:var(--text); line-height:1.7; -webkit-font-smoothing:antialiased; min-height:100vh; }
+
+        /* ========== 导航 ========== */
+        .nav { position:fixed; top:0; left:0; right:0; z-index:1000; height:var(--nav-height); background:var(--bg-secondary); border-bottom:1px solid var(--border); backdrop-filter:blur(12px); box-shadow:var(--shadow-sm); display:flex; align-items:center; }
+        .nav-inner { max-width:1200px; width:100%; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .nav-brand { font-weight:700; font-size:1.15rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+        .nav-links::-webkit-scrollbar { display:none; }
+        .nav-links a { text-decoration:none; color:var(--text-secondary); font-size:.875rem; font-weight:500; padding:6px 14px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+        .nav-links a:hover { color:var(--primary); background:var(--primary-bg); }
+        .nav-actions { display:flex; gap:8px; flex-shrink:0; }
+        .btn-icon { width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:var(--bg-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:1rem; }
+        .btn-icon:hover { background:var(--bg-tertiary); }
+
+        .main { max-width:1200px; margin:0 auto; padding:calc(var(--nav-height) + 40px) 24px 60px; }
+        .section { margin-bottom:56px; }
+        .section-title { font-size:1.5rem; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:10px; }
+        .section-title::before { content:''; display:inline-block; width:4px; height:28px; background:var(--primary); border-radius:2px; }
+
+        /* ========== 英雄区 ========== */
+        .hero { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:32px 0 20px; }
+        .hero-content h1 { font-size:2.8rem; font-weight:800; }
+        .hero-content h1 .highlight { color:var(--primary); }
+        .hero-subtitle { font-size:1rem; color:var(--text-secondary); margin-top:8px; }
+        .hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+        .hero-tag { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:18px; font-size:.8rem; background:var(--primary-bg); color:var(--text-secondary); }
+        .hero-actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+        .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:22px; font-weight:600; font-size:.85rem; cursor:pointer; border:none; }
+        .btn-primary { background:var(--primary); color:#fff; }
+        .btn-outline { background:transparent; border:2px solid var(--border); color:var(--text); }
+        .btn-contact { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; border-radius:16px; font-weight:600; font-size:.8rem; cursor:pointer; border:1.5px solid var(--border); background:var(--bg-secondary); color:var(--text-secondary); }
+        .hero-avatar img { width:160px; height:160px; border-radius:50%; object-fit:cover; border:3px solid var(--bg-secondary); box-shadow:var(--shadow-lg); cursor:pointer; }
+
+        /* ========== 通用卡片模块（含悬浮交互） ========== */
+        .card-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:18px;
+        }
+        .card {
+            position:relative;
+            background:var(--bg-secondary);
+            border-radius:var(--radius-lg);
+            border:1px solid var(--border);
+            box-shadow:var(--shadow);
+            padding:20px 22px;
+            cursor:pointer;
+            overflow:hidden;
+            transition:transform var(--transition-bounce), box-shadow var(--transition), border-color var(--transition);
+            -webkit-user-select:none;
+            user-select:none;
+            outline:none;
+        }
+        /* 悬浮上浮 + 阴影增强 */
+        .card:hover,
+        .card:focus-visible {
+            transform:translateY(-4px);
+            box-shadow:var(--shadow-hover);
+            border-color:var(--accent-light);
+        }
+        /* 浅灰色可点击背景层 */
+        .card::before {
+            content:'';
+            position:absolute;
+            inset:0;
+            background:var(--hover-overlay);
+            opacity:0;
+            transition:opacity .25s ease;
+            pointer-events:none;
+            z-index:0;
+            border-radius:var(--radius-lg);
+        }
+        .card:hover::before,
+        .card:focus-visible::before {
+            opacity:1;
+        }
+        .card:active::before {
+            background:var(--hover-overlay-strong);
+            opacity:1;
+        }
+        /* 卡片内容层级 */
+        .card > * {
+            position:relative;
+            z-index:1;
+        }
+        /* 点击涟漪效果 */
+        .card .ripple-effect {
+            position:absolute;
+            border-radius:50%;
+            background:rgba(255,255,255,0.5);
+            transform:scale(0);
+            animation:ripple .6s ease-out;
+            pointer-events:none;
+            z-index:2;
+        }
+        @keyframes ripple {
+            to { transform:scale(4); opacity:0; }
+        }
+
+        /* 卡片类型：标签 */
+        .card-tag {
+            display:inline-block;
+            font-size:0.72rem;
+            font-weight:600;
+            color:var(--primary);
+            background:var(--primary-bg);
+            padding:3px 10px;
+            border-radius:12px;
+            align-self:flex-start;
+        }
+        .card-title {
+            font-weight:700;
+            font-size:1rem;
+            color:var(--text);
+        }
+        .card-desc {
+            font-size:0.88rem;
+            color:var(--text-secondary);
+            line-height:1.65;
+        }
+
+        /* ========== 技能卡片 ========== */
+        .skill-card {
+            background:var(--bg-secondary);
+            border-radius:var(--radius-lg);
+            padding:20px 22px;
+            border:1px solid var(--border);
+            box-shadow:var(--shadow);
+            cursor:pointer;
+            position:relative;
+            overflow:hidden;
+            transition:transform var(--transition-bounce), box-shadow var(--transition), border-color var(--transition);
+        }
+        .skill-card:hover,
+        .skill-card:focus-visible {
+            transform:translateY(-4px);
+            box-shadow:var(--shadow-hover);
+            border-color:var(--accent-light);
+        }
+        .skill-card::before {
+            content:'';
+            position:absolute;
+            inset:0;
+            background:var(--hover-overlay);
+            opacity:0;
+            transition:opacity .25s ease;
+            pointer-events:none;
+            z-index:0;
+            border-radius:var(--radius-lg);
+        }
+        .skill-card:hover::before,
+        .skill-card:focus-visible::before {
+            opacity:1;
+        }
+        .skill-card > * {
+            position:relative;
+            z-index:1;
+        }
+        .skill-card h4 {
+            font-size:0.95rem;
+            font-weight:700;
+            margin-bottom:14px;
+        }
+        .skill-item {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:10px;
+            gap:12px;
+        }
+        .skill-name {
+            font-size:0.85rem;
+            font-weight:500;
+            color:var(--text-secondary);
+            min-width:70px;
+        }
+        .skill-bar-wrap {
+            flex:1;
+            height:7px;
+            background:var(--bg-tertiary);
+            border-radius:10px;
+            overflow:hidden;
+        }
+        .skill-bar-fill {
+            height:100%;
+            border-radius:10px;
+            background:var(--primary);
+            width:0;
+            transition:width .6s ease;
+        }
+        .skill-level-text {
+            font-size:0.72rem;
+            color:var(--text-tertiary);
+            min-width:32px;
+            text-align:right;
+        }
+
+        /* ========== 证书轮播卡片 ========== */
+        .cert-collage-wrapper {
+            background:var(--bg-secondary);
+            border-radius:var(--radius-lg);
+            border:1px solid var(--border);
+            box-shadow:var(--shadow);
+            overflow:hidden;
+            position:relative;
+            cursor:pointer;
+            transition:transform var(--transition-bounce), box-shadow var(--transition), border-color var(--transition);
+        }
+        .cert-collage-wrapper:hover {
+            transform:translateY(-3px);
+            box-shadow:var(--shadow-hover);
+            border-color:var(--accent-light);
+        }
+        .cert-collage-viewport { overflow:hidden; width:100%; }
+        .cert-collage-track { display:flex; flex-wrap:nowrap; transition:transform .6s ease; }
+        .cert-carousel-group { flex:0 0 100%; display:grid; grid-template-columns:repeat(4,1fr); gap:3px; padding:3px; background:var(--border); }
+        .cert-collage-item { position:relative; overflow:hidden; background:var(--bg-tertiary); border-radius:4px; aspect-ratio:1/0.8; }
+        .cert-collage-item img { width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; }
+
+        /* 展开卡片（带悬浮交互） */
+        .cert-expanded-card {
+            background:var(--bg-secondary);
+            border-radius:var(--radius);
+            border:1px solid var(--border);
+            box-shadow:var(--shadow-sm);
+            overflow:hidden;
+            cursor:pointer;
+            position:relative;
+            transition:transform var(--transition-bounce), box-shadow var(--transition), border-color var(--transition);
+        }
+        .cert-expanded-card:hover,
+        .cert-expanded-card:focus-visible {
+            transform:translateY(-3px);
+            box-shadow:var(--shadow-md);
+            border-color:var(--primary-light);
+        }
+        .cert-expanded-card::before {
+            content:'';
+            position:absolute;
+            inset:0;
+            background:var(--hover-overlay);
+            opacity:0;
+            transition:opacity .25s ease;
+            pointer-events:none;
+            z-index:0;
+            border-radius:var(--radius);
+        }
+        .cert-expanded-card:hover::before,
+        .cert-expanded-card:focus-visible::before {
+            opacity:1;
+        }
+        .cert-expanded-card .cert-expanded-img {
+            width:100%;
+            height:140px;
+            overflow:hidden;
+            position:relative;
+            z-index:1;
+        }
+        .cert-expanded-card .cert-expanded-img img {
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+
+        /* ========== 随拍卡片 ========== */
+        .snapshot-img-card {
+            border-radius:var(--radius-lg);
+            overflow:hidden;
+            border:1px solid var(--border);
+            box-shadow:var(--shadow);
+            cursor:pointer;
+            position:relative;
+            transition:transform var(--transition-bounce), box-shadow var(--transition), border-color var(--transition);
+        }
+        .snapshot-img-card:hover {
+            transform:translateY(-3px);
+            box-shadow:var(--shadow-hover);
+            border-color:var(--accent-light);
+        }
+        .snapshot-img-card::before {
+            content:'';
+            position:absolute;
+            inset:0;
+            background:var(--hover-overlay);
+            opacity:0;
+            transition:opacity .25s ease;
+            pointer-events:none;
+            z-index:1;
+            border-radius:var(--radius-lg);
+        }
+        .snapshot-img-card:hover::before {
+            opacity:1;
+        }
+        .snapshot-img-card img {
+            width:100%;
+            height:auto;
+            display:block;
+            object-fit:cover;
+            transition:transform .4s ease;
+        }
+        .snapshot-img-card:hover img {
+            transform:scale(1.04);
+        }
+
+        /* ========== 模态框 ========== */
+        .cert-modal-overlay, .snapshot-modal-overlay {
+            position:fixed; inset:0; z-index:3000; background:rgba(30,30,20,.85);
+            display:flex; align-items:center; justify-content:center;
+            opacity:0; pointer-events:none; transition:opacity .35s; backdrop-filter:blur(6px);
+        }
+        .cert-modal-overlay.active, .snapshot-modal-overlay.active { opacity:1; pointer-events:auto; }
+        .cert-modal-content, .snapshot-modal-content { position:relative; max-width:92vw; max-height:88vh; }
+        .cert-modal-content img, .snapshot-modal-content img { max-width:100%; max-height:70vh; object-fit:contain; border-radius:var(--radius); }
+        .cert-modal-nav { display:flex; align-items:center; gap:20px; margin-top:10px; }
+        .cert-modal-nav-btn { width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; border:2px solid rgba(255,255,255,.25); cursor:pointer; font-size:1.3rem; }
+        .cert-modal-counter { color:#fff; font-weight:600; font-size:.9rem; }
+        .cert-modal-close, .snapshot-modal-close { position:absolute; top:-40px; right:0; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; border:2px solid rgba(255,255,255,.25); cursor:pointer; }
+
+        /* ========== 其他 ========== */
+        .outlook-block { background:var(--bg-secondary); border-radius:var(--radius-lg); padding:28px 30px; border:1px solid var(--border); box-shadow:var(--shadow); font-size:.95rem; line-height:1.8; color:var(--text-secondary); }
+        .footer { text-align:center; padding:32px 24px; border-top:1px solid var(--border); color:var(--text-tertiary); font-size:.8rem; }
+        .back-to-top { position:fixed; bottom:28px; right:28px; z-index:999; width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; border:none; cursor:pointer; box-shadow:var(--shadow-md); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:all .2s; font-size:1.2rem; }
+        .back-to-top.visible { opacity:1; pointer-events:auto; }
+        .toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:2000; background:var(--text); color:var(--bg-secondary); padding:10px 20px; border-radius:24px; font-size:.85rem; opacity:0; transition:opacity .3s; }
+        .toast.show { opacity:1; }
+        .snapshot-container { display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start; }
+        .snapshot-images { flex:1 1 40%; display:flex; gap:12px; flex-wrap:wrap; }
+        .snapshot-caption { flex:1 1 40%; font-size:.95rem; color:var(--text-secondary); line-height:1.8; white-space:pre-line; }
+        .trail-dot { position:fixed; pointer-events:none; z-index:9998; width:3px; height:3px; border-radius:50%; background:rgba(255,215,0,0.7); box-shadow:0 0 8px 2px rgba(255,215,0,0.35); animation:trailFade .5s ease-out forwards; }
+        @keyframes trailFade { 0%{opacity:.9; transform:scale(1);} 100%{opacity:0; transform:scale(0.2);} }
+        .trail-ripple { position:fixed; pointer-events:none; z-index:9997; width:8px; height:8px; border-radius:50%; border:1px solid rgba(255,215,0,0.4); animation:trailRipple .7s ease-out forwards; }
+        @keyframes trailRipple { 0%{opacity:.7; transform:scale(0.3);} 100%{opacity:0; transform:scale(3);} }
+        .float-emoji { position:fixed; pointer-events:none; z-index:9999; font-size:24px; animation:floatUp 1.5s ease-out forwards; }
+        @keyframes floatUp { 0%{opacity:1; transform:translateY(0) scale(1);} 100%{opacity:0; transform:translateY(-120px) scale(0.5);} }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            :root { --nav-height: 56px; }
+            .nav-inner { padding: 0 12px; gap: 6px; }
+            .nav-brand { font-size: 0.95rem; }
+            .nav-links a { font-size: 0.75rem; padding: 5px 10px; }
+            .btn-icon { width: 32px; height: 32px; }
+            .main { padding: calc(var(--nav-height) + 20px) 12px 40px; }
+            .section { margin-bottom: 36px; }
+            .section-title { font-size: 1.25rem; margin-bottom: 16px; }
+            .hero { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-avatar img { width: 110px; height: 110px; }
+            .card-grid { grid-template-columns: 1fr; gap: 10px; }
+            .card, .skill-card { padding: 14px 16px; }
+            .cert-collage-item { aspect-ratio: 1/0.7; }
+            .snapshot-container { flex-direction: column; }
+            .trail-dot, .trail-ripple { display: none; }
+        }
+        @media (max-width: 480px) {
+            :root { --nav-height: 52px; }
+            .nav-inner { padding: 0 8px; gap: 4px; }
+            .nav-brand { font-size: 0.85rem; }
+            .nav-links a { font-size: 0.68rem; padding: 4px 8px; }
+            .btn-icon { width: 28px; height: 28px; }
+            .main { padding: calc(var(--nav-height) + 14px) 8px 28px; }
+            .hero-content h1 { font-size: 1.7rem; }
+            .hero-avatar img { width: 90px; height: 90px; }
+        }
+        /* 键盘焦点可见性 */
+        .card:focus-visible, .skill-card:focus-visible,
+        .cert-expanded-card:focus-visible, .snapshot-img-card:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        /* 触摸设备：悬停禁用，点击仍有反馈 */
+        @media (hover: none) {
+            .card:hover, .skill-card:hover,
+            .cert-expanded-card:hover, .snapshot-img-card:hover {
+                transform: none;
+                box-shadow: var(--shadow);
+            }
+            .card::before, .skill-card::before,
+            .cert-expanded-card::before, .snapshot-img-card::before {
+                display: none;
+            }
+            .card:active::before { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-brand">周鸿宇</a>
+            <div class="nav-links">
+                <a href="#intro">介绍</a>
+                <a href="#education">教育</a>
+                <a href="#projects">项目</a>
+                <a href="#skills">能力</a>
+                <a href="#snapshot">随拍</a>
+                <a href="#outlook">展望</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-icon" id="themeToggle">🌙</button>
+                <button class="btn-icon" id="printBtn">🖨️</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main">
+        <!-- 英雄区 -->
+        <section class="section hero" id="hero">
+            <div class="hero-content">
+                <h1>你好 我是 <span class="highlight">周鸿宇</span></h1>
+                <p class="hero-subtitle">开朗随和，真诚协作，AI自学中，永远虚心，永远对前进保持饥饿</p>
+                <div class="hero-tags">
+                    <span class="hero-tag">🤖 AI & 机器学习</span>
+                    <span class="hero-tag">🐍 Python</span>
+                    <span class="hero-tag">📊 数据分析</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="copyEmailBtn">📧 复制邮箱</button>
+                    <button class="btn-contact" id="copyPhoneBtn">📞 15392385157</button>
+                    <button class="btn-contact" id="copyWechatBtn">💬 zhou459780</button>
+                    <a href="#intro" class="btn btn-outline">了解更多 ↓</a>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <img src="相片.jpg" alt="周鸿宇" onclick="openSnapshot('相片.jpg')">
+            </div>
+        </section>
+
+        <!-- 个人介绍卡片（可点击，带悬浮交互） -->
+        <section class="section" id="intro">
+            <h2 class="section-title">👤 个人介绍</h2>
+            <div class="card-grid" id="introGrid"></div>
+        </section>
+
+        <!-- 教育背景与证书 -->
+        <section class="section" id="education">
+            <h2 class="section-title">🎓 教育背景与证书</h2>
+            <div class="card" tabindex="0" style="text-align:left;">
+                <div style="font-weight:700;font-size:1.05rem;">河南科技大学</div>
+                <div style="font-size:0.85rem;color:var(--text-secondary);">数据科学与大数据技术</div>
+                <div style="font-size:0.8rem;color:var(--text-tertiary);margin-top:4px;">自主学习AI与编程</div>
+            </div>
+            <h3 style="margin:20px 0 12px;">🏆 获奖与证书</h3>
+            <div class="cert-collage-wrapper" tabindex="0">
+                <span class="cert-collage-badge" style="position:absolute;top:16px;left:16px;z-index:3;background:var(--primary);color:#fff;font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:16px;">📜 荣誉证书合集</span>
+                <span class="cert-collage-count" style="position:absolute;top:16px;right:16px;z-index:3;background:rgba(0,0,0,.5);color:#fff;font-size:.8rem;padding:5px 12px;border-radius:14px;">共11张</span>
+                <div class="cert-collage-viewport"><div class="cert-collage-track" id="certCollageTrack"></div></div>
+            </div>
+            <div class="certs-toggle-wrap" style="text-align:center;margin-top:16px;">
+                <button class="certs-toggle-btn" id="certsToggleBtn" style="display:inline-flex;align-items:center;gap:6px;padding:10px 24px;border-radius:22px;font-weight:600;font-size:.85rem;cursor:pointer;border:2px solid var(--primary);background:var(--bg-secondary);color:var(--primary);">展开全部证书</button>
+            </div>
+            <div class="certs-expanded-grid" id="certsExpandedGrid" style="display:none;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:20px;background:var(--bg-secondary);border-radius:var(--radius-lg);border:1px solid var(--border);margin-top:16px;"></div>
+        </section>
+
+        <!-- 项目与经历卡片 -->
+        <section class="section" id="projects">
+            <h2 class="section-title">💼 项目与经历</h2>
+            <div style="margin-bottom:24px;">
+                <div style="font-size:1.15rem;font-weight:700;margin-bottom:14px;">✅ 已完成</div>
+                <div class="card-grid" id="projectsDone"></div>
+            </div>
+            <div>
+                <div style="font-size:1.15rem;font-weight:700;margin-bottom:14px;">⏳ 进行中</div>
+                <div class="card-grid" id="projectsPending"></div>
+            </div>
+        </section>
+
+        <!-- 能力概览技能卡片 -->
+        <section class="section" id="skills">
+            <h2 class="section-title">🛠️ 能力概览</h2>
+            <div class="card-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- 随拍卡片 -->
+        <section class="section" id="snapshot">
+            <h2 class="section-title">📸 个人随拍</h2>
+            <div class="snapshot-container">
+                <div class="snapshot-images">
+                    <div class="snapshot-img-card" tabindex="0"><img src="相片1.jpg" alt="原图" onclick="openSnapshot('相片1.jpg')"></div>
+                    <div class="snapshot-img-card" tabindex="0"><img src="相片.jpg" alt="改图" onclick="openSnapshot('相片.jpg')"></div>
+                </div>
+                <div class="snapshot-caption">原图与改图对比~ ✨ 生活中的温暖角落，记录日常点滴。 🏠<br>—— 家中随拍，真实而亲切 😊</div>
+            </div>
+        </section>
+
+        <!-- 展望 -->
+        <section class="section" id="outlook">
+            <h2 class="section-title">🌱 大学学业展望</h2>
+            <div class="outlook-block">即将迈入大学生活，我的内心充满期待，也夹杂着几分忐忑。我期待全新的校园环境，期待结识志同道合的朋友，体验丰富多彩的课余生活。但我愿意慢慢调整心态，勇敢迎接未知，在不断摸索中完成自我蜕变。</div>
+        </section>
+    </main>
+
+    <footer class="footer">© 2026 周鸿宇 · 以真诚与探索持续迭代</footer>
+    <button class="back-to-top" id="backToTop">↑</button>
+    <div class="toast" id="toast"></div>
+
+    <!-- 模态框 -->
+    <div class="cert-modal-overlay" id="certModal">
+        <div class="cert-modal-content">
+            <button class="cert-modal-close" id="certModalClose">✕</button>
+            <img src="" alt="证书大图" id="certModalImg">
+            <div class="cert-modal-nav">
+                <button class="cert-modal-nav-btn" id="certModalPrev">◀</button>
+                <span class="cert-modal-counter" id="certModalCounter">1 / 11</span>
+                <button class="cert-modal-nav-btn" id="certModalNext">▶</button>
+            </div>
+        </div>
+    </div>
+    <div class="snapshot-modal-overlay" id="snapshotModal">
+        <div class="snapshot-modal-content">
+            <button class="snapshot-modal-close" id="snapshotModalClose">✕</button>
+            <img src="" alt="随拍大图" id="snapshotModalImg">
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // ========== 数据 ==========
+        const introData = [
+            { icon:'😊', title:'性格', desc:'开朗随和，真诚协作，略显腼腆但善于倾听与沟通。' },
+            { icon:'🏐', title:'运动偏好', desc:'排球（副攻）· 长跑（日常爱好），在团队中担任副攻，享受配合与跳跃的瞬间。' },
+            { icon:'📚', title:'学习态度', desc:'主动探索，持续进化。系统学习AI与全栈开发，以项目检验认知，用结果衡量成长。' }
+        ];
+        const projectsDoneData = [
+            { tag:'💼 销售实践', title:'星辰科技 · 电脑整机销售', desc:'依托产品讲解与客户沟通能力，独立完成电脑整机销售数台，精准匹配客户需求、推进成交。' },
+            { tag:'🎬 视频剪辑', title:'短视频全流程剪辑', desc:'具备独立短视频全流程剪辑能力，可自主完成素材筛选、镜头剪辑、字幕配乐、画面调色等完整制作流程。' },
+            { tag:'🤖 AI 自动化', title:'个人AI简历门户与自动化PPT', desc:'利用 Trae CN 搭建个人AI简历网站，构建"AI→PPT"工作流，单份PPT制作从3小时压缩至20分钟。' }
+        ];
+        const projectsPendingData = [
+            { tag:'📚 英语能力', title:'备考大学英语四、六级', desc:'系统夯实读写听说基础，具备英文技术文档自主阅读能力。' },
+            { tag:'🐍 编程技能', title:'深耕Python语言', desc:'钻研数据处理、脚本开发实战，持续精进直至精通。' },
+            { tag:'🤖 AI应用', title:'系统学习人工智能工具与框架', desc:'可熟练搭建、落地完整AI工作流，独立完成全链路AI实操应用。' }
+        ];
+        const skillsData = [
+            { category:'销售与沟通', items:[{name:'需求挖掘',level:80,label:'熟练'},{name:'商务沟通',level:85,label:'熟练'},{name:'客户转化',level:40,label:'入门'},{name:'产品讲解',level:75,label:'熟悉'}] },
+            { category:'视频剪辑', items:[{name:'素材筛选',level:80,label:'熟练'},{name:'镜头剪辑',level:85,label:'熟练'},{name:'字幕配乐',level:65,label:'熟悉'},{name:'画面调色',level:45,label:'入门'}] },
+            { category:'AI与编程', items:[{name:'Python',level:40,label:'入门'},{name:'数据分析',level:40,label:'入门'},{name:'AI工作流',level:45,label:'入门'},{name:'PPT自动化',level:80,label:'熟练'}] }
+        ];
+        const certImages = ['logo1.jpg','logo2.jpg','logo3.jpg','logo4.jpg','logo5.jpg','logo6.jpg','logo7.jpg','logo8.jpg','logo9.jpg','logo10.jpg','logo11.jpg'];
+
+        // ========== DOM 引用 ==========
+        const $ = id => document.getElementById(id);
+        const themeToggle = $('themeToggle'), printBtn = $('printBtn');
+        const copyEmailBtn = $('copyEmailBtn'), copyPhoneBtn = $('copyPhoneBtn'), copyWechatBtn = $('copyWechatBtn');
+        const certTrack = $('certCollageTrack');
+        const certsExpandedGrid = $('certsExpandedGrid');
+        const certsToggleBtn = $('certsToggleBtn');
+        const certModal = $('certModal'), certModalImg = $('certModalImg');
+        const certModalCounter = $('certModalCounter');
+        const certModalClose = $('certModalClose'), certModalPrev = $('certModalPrev'), certModalNext = $('certModalNext');
+        const snapshotModal = $('snapshotModal'), snapshotModalImg = $('snapshotModalImg'), snapshotModalClose = $('snapshotModalClose');
+        const introGrid = $('introGrid'), projectsDone = $('projectsDone'), projectsPending = $('projectsPending'), skillsGrid = $('skillsGrid');
+        const backToTopBtn = $('backToTop'), toast = $('toast');
+
+        // ========== 渲染函数 ==========
+        function createCard(data, clickHandler) {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.tabIndex = 0;
+            div.innerHTML = `
+                <span class="card-tag">${data.tag || data.icon}</span>
+                <div class="card-title">${data.title}</div>
+                <div class="card-desc">${data.desc}</div>
+            `;
+            if (clickHandler) {
+                div.addEventListener('click', () => clickHandler(data));
+                div.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        clickHandler(data);
+                    }
+                });
+            }
+            // 点击涟漪
+            div.addEventListener('click', function(e) {
+                const rect = div.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                div.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+            return div;
+        }
+
+        function createSkillCard(category) {
+            const div = document.createElement('div');
+            div.className = 'skill-card';
+            div.tabIndex = 0;
+            let itemsHTML = '';
+            category.items.forEach(item => {
+                itemsHTML += `<div class="skill-item"><span class="skill-name">${item.name}</span><div class="skill-bar-wrap"><div class="skill-bar-fill" data-width="${item.level}" style="width:0;"></div></div><span class="skill-level-text">${item.label}</span></div>`;
+            });
+            div.innerHTML = `<h4>${category.category}</h4>${itemsHTML}`;
+            return div;
+        }
+
+        // ========== 渲染个人介绍 ==========
+        introData.forEach(item => {
+            introGrid.appendChild(createCard(item, (d) => {
+                showToast(d.title + '：' + d.desc);
+            }));
+        });
+
+        // ========== 渲染项目与经历 ==========
+        projectsDoneData.forEach(item => {
+            projectsDone.appendChild(createCard(item, (d) => {
+                showToast(d.title);
+            }));
+        });
+        projectsPendingData.forEach(item => {
+            projectsPending.appendChild(createCard(item, (d) => {
+                showToast(d.title);
+            }));
+        });
+
+        // ========== 渲染技能概览 ==========
+        skillsData.forEach(cat => {
+            skillsGrid.appendChild(createSkillCard(cat));
+        });
+
+        // ========== 技能进度条动画 ==========
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width') + '%';
+                    });
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
+
+        // ========== 证书轮播 ==========
+        const totalGroups = Math.ceil(certImages.length / 4);
+        for (let g = 0; g < totalGroups; g++) {
+            const group = document.createElement('div');
+            group.className = 'cert-carousel-group';
+            for (let j = 0; j < 4; j++) {
+                const idx = g * 4 + j;
+                const item = document.createElement('div');
+                item.className = 'cert-collage-item';
+                if (idx < certImages.length) {
+                    const img = document.createElement('img');
+                    img.src = certImages[idx];
+                    img.alt = '证书' + (idx+1);
+                    item.appendChild(img);
+                }
+                group.appendChild(item);
+            }
+            certTrack.appendChild(group);
+        }
+        let currentGroup = 0;
+        setInterval(() => {
+            currentGroup = (currentGroup + 1) % totalGroups;
+            certTrack.style.transform = 'translateX(-' + (currentGroup * 100) + '%)';
+        }, 4000);
+
+        // ========== 展开全部证书 ==========
+        let isExpanded = false;
+        certImages.forEach((src, i) => {
+            const card = document.createElement('div');
+            card.className = 'cert-expanded-card';
+            card.tabIndex = 0;
+            card.innerHTML = '<div class="cert-expanded-img"><img src="' + src + '" alt="证书' + (i+1) + '"></div>';
+            card.addEventListener('click', () => openCertModal(i));
+            certsExpandedGrid.appendChild(card);
+        });
+        certsToggleBtn.addEventListener('click', () => {
+            isExpanded = !isExpanded;
+            certsExpandedGrid.style.display = isExpanded ? 'grid' : 'none';
+            certsToggleBtn.textContent = isExpanded ? '收回证书' : '展开全部证书';
+        });
+
+        // ========== 证书大图模态框 ==========
+        let currentCertIndex = 0;
+        function openCertModal(index) {
+            currentCertIndex = index;
+            updateModalImage();
+            certModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCertModal() { certModal.classList.remove('active'); document.body.style.overflow = ''; }
+        function updateModalImage() {
+            certModalImg.src = certImages[currentCertIndex];
+            certModalCounter.textContent = (currentCertIndex + 1) + ' / ' + certImages.length;
+            certModalPrev.disabled = currentCertIndex === 0;
+            certModalNext.disabled = currentCertIndex === certImages.length - 1;
+        }
+        certModalClose.addEventListener('click', closeCertModal);
+        certModal.addEventListener('click', e => { if (e.target === certModal) closeCertModal(); });
+        certModalPrev.addEventListener('click', () => { if (currentCertIndex > 0) { currentCertIndex--; updateModalImage(); } });
+        certModalNext.addEventListener('click', () => { if (currentCertIndex < certImages.length-1) { currentCertIndex++; updateModalImage(); } });
+        document.addEventListener('keydown', e => {
+            if (!certModal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeCertModal();
+            if (e.key === 'ArrowLeft') certModalPrev.click();
+            if (e.key === 'ArrowRight') certModalNext.click();
+        });
+
+        // ========== 随拍大图 ==========
+        window.openSnapshot = function(src) {
+            snapshotModalImg.src = src;
+            snapshotModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+        function closeSnapshot() { snapshotModal.classList.remove('active'); document.body.style.overflow = ''; }
+        snapshotModalClose.addEventListener('click', closeSnapshot);
+        snapshotModal.addEventListener('click', e => { if (e.target === snapshotModal) closeSnapshot(); });
+
+        // ========== 主题切换 ==========
+        function applyTheme(theme) {
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+            else if (theme === 'light') document.documentElement.setAttribute('data-theme','light');
+            else document.documentElement.removeAttribute('data-theme');
+        }
+        applyTheme(localStorage.getItem('resume-theme'));
+        themeToggle.addEventListener('click', () => {
+            const cur = localStorage.getItem('resume-theme');
+            const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+            let next = !cur ? (sysDark?'light':'dark') : (cur==='dark'?'light':null);
+            next ? localStorage.setItem('resume-theme', next) : localStorage.removeItem('resume-theme');
+            applyTheme(next);
+        });
+
+        // ========== 打印 ==========
+        printBtn.addEventListener('click', () => window.print());
+
+        // ========== 复制 ==========
+        function showToast(msg) { toast.textContent=msg; toast.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>toast.classList.remove('show'),2000); }
+        copyEmailBtn.addEventListener('click', ()=>navigator.clipboard.writeText('3399391857@qq.com').then(()=>showToast('✓ 邮箱已复制')));
+        copyPhoneBtn.addEventListener('click', ()=>navigator.clipboard.writeText('15392385157').then(()=>showToast('✓ 电话已复制')));
+        copyWechatBtn.addEventListener('click', ()=>navigator.clipboard.writeText('zhou459780').then(()=>showToast('✓ 微信号已复制')));
+
+        // ========== 返回顶部 ==========
+        function updateBackToTop() { backToTopBtn.classList.toggle('visible', scrollY > 500); }
+        backToTopBtn.addEventListener('click', ()=>scrollTo({top:0,behavior:'smooth'}));
+        addEventListener('scroll', updateBackToTop, {passive:true});
+
+        // ========== 鼠标拖尾 ==========
+        const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent) || (window.innerWidth <= 768);
+        let trailCooldown = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (isMobile) return;
+            const now = performance.now();
+            if (now - trailCooldown < 8) return;
+            trailCooldown = now;
+            const dot = document.createElement('div');
+            dot.className = 'trail-dot';
+            dot.style.left = (e.clientX - 1.5) + 'px';
+            dot.style.top = (e.clientY - 1.5) + 'px';
+            document.body.appendChild(dot);
+            setTimeout(() => dot.remove(), 500);
+        });
+
+        // ========== 浮动表情 ==========
+        const floatEmojis = ['😊','🎉','✨','🌟','💪','👍','🎈','🌈','🍀','🔥'];
+        function createFloatEmoji(event) {
+            if (event.target.closest('.card, .skill-card, .btn, .btn-icon, .btn-contact, .certs-toggle-btn, .nav-links a, img')) return;
+            const emoji = document.createElement('div');
+            emoji.className = 'float-emoji';
+            emoji.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+            emoji.style.left = (event.clientX - 12) + 'px';
+            emoji.style.top = (event.clientY - 12) + 'px';
+            emoji.style.fontSize = (20 + Math.random() * 12) + 'px';
+            document.body.appendChild(emoji);
+            emoji.addEventListener('animationend', () => emoji.remove());
+        }
+        document.addEventListener('click', createFloatEmoji);
+
+        // ========== 锚点平滑滚动 ==========
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        console.log('✅ 简历页面已就绪 — 周鸿宇');
+        console.log('🎯 卡片悬浮交互已启用');
+    })();
+    </script>
+</body>
+</html>
